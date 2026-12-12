@@ -29,8 +29,8 @@ const CONFIG = {
 /* ================================ */
 
 const T = {
-  en:{together:"Together with their families",invite:"invite you to join their wedding celebration on",at:"At ",count:"Counting down",days:"days",hours:"hours",mins:"mins",secs:"secs",ics:"Add to calendar",program:"Programme",gallery:"Gallery",location:"Location",copy:"Copy address",contacts:"Contacts",hint:"Tap to call or message on WhatsApp.",rsvp:"Confirm attendance",thanks:"Thank you for your prayers and presence.",done:"Thank you for celebrating with us.",copied:"Address copied",call:"Call",wa:"WhatsApp",msg:"Hello, I would like to confirm my attendance at the wedding of "},
-  ms:{together:"Bersama keluarga mereka",invite:"menjemput anda ke majlis perkahwinan",at:"Pada ",count:"Hitung detik",days:"hari",hours:"jam",mins:"minit",secs:"saat",ics:"Tambah ke kalendar",program:"Aturcara majlis",gallery:"Galeri",location:"Lokasi",copy:"Salin alamat",contacts:"Hubungi kami",hint:"Ketik untuk menelefon atau WhatsApp.",rsvp:"Sahkan kehadiran",thanks:"Terima kasih atas doa dan kehadiran anda.",done:"Terima kasih kerana meraikan bersama kami.",copied:"Alamat disalin",call:"Telefon",wa:"WhatsApp",msg:"Salam, saya ingin mengesahkan kehadiran ke majlis perkahwinan "}
+  en:{weddingOf:"The wedding of",together:"Together with their families",invite:"invite you to join their wedding celebration on",at:"At ",count:"Counting down",days:"days",hours:"hours",mins:"mins",secs:"secs",ics:"Add to calendar",program:"Programme",gallery:"Gallery",location:"Location",copy:"Copy address",contacts:"Contacts",hint:"Tap to call or message on WhatsApp.",rsvp:"Confirm attendance",thanks:"Thank you for your prayers and presence.",done:"Thank you for celebrating with us.",copied:"Address copied",call:"Call",wa:"WhatsApp",msg:"Hello, I would like to confirm my attendance at the wedding of "},
+  ms:{weddingOf:"Majlis perkahwinan",together:"Bersama keluarga mereka",invite:"menjemput anda ke majlis perkahwinan",at:"Pada ",count:"Hitung detik",days:"hari",hours:"jam",mins:"minit",secs:"saat",ics:"Tambah ke kalendar",program:"Aturcara majlis",gallery:"Galeri",location:"Lokasi",copy:"Salin alamat",contacts:"Hubungi kami",hint:"Ketik untuk menelefon atau WhatsApp.",rsvp:"Sahkan kehadiran",thanks:"Terima kasih atas doa dan kehadiran anda.",done:"Terima kasih kerana meraikan bersama kami.",copied:"Alamat disalin",call:"Telefon",wa:"WhatsApp",msg:"Salam, saya ingin mengesahkan kehadiran ke majlis perkahwinan "}
 };
 
 /* ---- botanical line-art generator (seeded, so each corner is stable) ---- */
@@ -97,7 +97,8 @@ function render(){
   document.title=names+" — "+L.program;
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent=L[el.dataset.t]);
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  $("names").textContent=$("fNames").textContent=names;
+  $("names").textContent=$("fNames").textContent=$("cNames").textContent=names;
+  $("cDate").textContent=fmt(start,{day:"numeric",month:"long",year:"numeric"});
   $("dWeek").textContent=fmt(start,{weekday:"long"});
   $("dMonth").textContent=fmt(start,{month:"long"});
   $("dDay").textContent=fmt(start,{day:"numeric"});
@@ -144,4 +145,18 @@ if(CONFIG.music){
   const a=$("audio"),m=$("music");a.src=CONFIG.music;m.hidden=false;
   m.onclick=()=>{if(a.paused){a.play().catch(()=>{});m.textContent="❚❚";m.setAttribute("aria-label","Pause music")}else{a.pause();m.textContent="♪";m.setAttribute("aria-label","Play music")}};
 }
+
+/* open-invitation cover */
+const cover=$("cover");
+document.body.classList.add("locked");
+$("open").focus();
+$("open").onclick=()=>{
+  cover.classList.add("gone");
+  document.body.classList.remove("locked");
+  window.scrollTo(0,0);
+  if(CONFIG.music){
+    $("audio").play().then(()=>{$("music").textContent="\u275A\u275A";$("music").setAttribute("aria-label","Pause music")}).catch(()=>{});
+  }
+  setTimeout(()=>cover.remove(),1000);
+};
 render();
