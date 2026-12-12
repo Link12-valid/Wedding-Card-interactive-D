@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Birthstone&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ms" aria-pressed="false">BM</button></div>
+<button class="music" id="music" aria-label="Play music" hidden>♪</button>
+<div class="toast" id="toast" role="status"></div>
+
+<main>
+<section class="hero">
+  <svg class="flora big tl" data-k="c:3" aria-hidden="true"></svg>
+  <svg class="flora big br" data-k="c:8" aria-hidden="true"></svg>
+  <svg class="flora sp" style="top:13%;right:0;transform:scaleX(-1)" data-k="s:4" aria-hidden="true"></svg>
+  <svg class="flora sp" style="bottom:12%;left:0;transform:scaleY(-1)" data-k="s:9" aria-hidden="true"></svg>
+  <p class="sm" data-t="together"></p>
+  <h1 class="script names"><span id="names"></span></h1>
+  <p class="sm" data-t="invite"></p>
+  <div class="date">
+    <div class="side sm" id="dWeek"></div>
+    <div class="mid-d sm"><span id="dMonth"></span><b id="dDay"></b><span id="dYear"></span></div>
+    <div class="side sm" id="dTime"></div>
+  </div>
+  <p class="sm"><b style="font-weight:400" id="dVenue"></b></p>
+  <p class="sm addr" id="dAddr"></p>
+  <p class="script note" id="note"></p>
+</section>
+
+<section>
+  <svg class="flora mid tr" data-k="c:12" aria-hidden="true"></svg>
+  <p class="script verse" id="verse"></p>
+  <p class="sm" id="parents"></p>
+</section>
+
+<section>
+  <svg class="flora mid bl" data-k="c:5" aria-hidden="true"></svg>
+  <h2 data-t="count"></h2>
+  <div class="count" id="count">
+    <div><strong id="cd">0</strong><span class="sm" data-t="days"></span></div>
+    <div><strong id="ch">0</strong><span class="sm" data-t="hours"></span></div>
+    <div><strong id="cm">0</strong><span class="sm" data-t="mins"></span></div>
+    <div><strong id="cs">0</strong><span class="sm" data-t="secs"></span></div>
+  </div>
+  <p class="script" style="font-size:2.2rem" id="countDone" hidden></p>
+  <div class="btns">
+    <button class="btn fill" id="ics" data-t="ics"></button>
+    <a class="btn" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+  </div>
+</section>
+
+<section>
+  <h2 data-t="program"></h2>
+  <ol class="tl-list" id="timeline"></ol>
+  <p class="sm" style="margin-top:34px" id="dress"></p>
+</section>
+
+<section>
+  <h2 data-t="gallery"></h2>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section>
+  <svg class="flora mid tr" data-k="c:21" aria-hidden="true"></svg>
+  <h2 data-t="location"></h2>
+  <p class="sm"><b style="font-weight:400" id="lVenue"></b></p>
+  <p class="sm addr" id="lAddr"></p>
+  <div class="btns">
+    <a class="btn fill" id="maps" target="_blank" rel="noopener">Google Maps</a>
+    <a class="btn" id="waze" target="_blank" rel="noopener">Waze</a>
+    <button class="btn" id="copy" data-t="copy"></button>
+  </div>
+</section>
+
+<section>
+  <svg class="flora mid bl" data-k="c:30" aria-hidden="true"></svg>
+  <h2 data-t="contacts"></h2>
+  <p data-t="hint"></p>
+  <div id="contacts"></div>
+  <div class="btns"><a class="btn fill" id="rsvp" target="_blank" rel="noopener" data-t="rsvp"></a></div>
+</section>
+
+<footer>
+  <p class="script" id="fNames"></p>
+  <p class="sm" id="tag"></p>
+  <p data-t="thanks" style="margin-top:12px"></p>
+</footer>
+</main>
+<audio id="audio" loop></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
