@@ -11,8 +11,8 @@ const CONFIG = {
   photos: ["wedding1.jpg" ,"wedding2.jpg"],                            // two photos, e.g. ["img/1.jpg","img/2.jpg"]
   parents: {en:"Bride 1's parents\nBride 2's parents", ms:"Ibu bapa Pengantin 1\nIbu bapa Pengantin 2"},
   verse: {
-    en:"And of His signs is that He created for you mates from among yourselves.",
-    ms:"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan untukmu daripada jenismu sendiri."
+    en:"insert random verse to your likings :3.",
+    ms:"insert random verse to your likings :3(idk how to translate this to malay)."
   },
   dress: {en:"Dress code: soft greens and neutrals", ms:"Tema pakaian: hijau lembut dan neutral"},
   program: [
