@@ -7,8 +7,8 @@ const CONFIG = {
   address: "Jalan Contoh 1\nKota Kinabalu, Sabah\n88000, Malaysia",
   note: {en:"Reception to follow", ms:"Majlis resepsi menyusul"},
   hashtag: "#Bride1AndBride2",
-  music: "",                             // e.g. "music.mp3" (empty hides the button)
-  photos: [],                            // two photos, e.g. ["img/1.jpg","img/2.jpg"]
+  music: "The Great Fairy Fountain.mp3",                             // e.g. "music.mp3" (empty hides the button)
+  photos: ["wedding1.jpg" ,"wedding2.jpg"],                            // two photos, e.g. ["img/1.jpg","img/2.jpg"]
   parents: {en:"Bride 1's parents\nBride 2's parents", ms:"Ibu bapa Pengantin 1\nIbu bapa Pengantin 2"},
   verse: {
     en:"And of His signs is that He created for you mates from among yourselves.",
