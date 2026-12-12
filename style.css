@@ -60,10 +60,19 @@ p+p{margin-top:8px}
 .addr{white-space:pre-line}
 footer{padding:64px 28px;text-align:center;background:var(--green);color:var(--paper)}
 footer .script{font-size:3rem;margin-bottom:6px}
-.lang{position:fixed;top:12px;right:12px;z-index:5;font-size:.78rem;letter-spacing:.18em;background:var(--paper);border:1px solid var(--green);border-radius:999px;overflow:hidden}
+.lang{position:fixed;top:12px;right:12px;z-index:30;font-size:.78rem;letter-spacing:.18em;background:var(--paper);border:1px solid var(--green);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:none;color:var(--green);padding:5px 10px;font:inherit;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--green);color:var(--paper)}
 .music{position:fixed;bottom:16px;right:16px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--green);background:var(--paper);color:var(--green);font-size:1.1rem;cursor:pointer}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);background:var(--green);color:var(--paper);padding:9px 20px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* cover screen */
+.cover{position:fixed;inset:0;z-index:20;background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;transition:transform .9s cubic-bezier(.7,0,.3,1),opacity .9s}
+.cover.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
+.cover>*:not(.flora){position:relative;z-index:1;text-shadow:0 0 6px var(--paper),0 0 12px var(--paper),0 0 18px var(--paper)}
+.cnames{font-size:clamp(3.4rem,15vw,5.6rem);margin:10px 0 14px;text-wrap:balance}
+.open{display:inline-flex;align-items:center;gap:12px;margin-top:36px;padding:15px 28px;text-shadow:none}
+.open svg{flex:none}
+body.locked{overflow:hidden}
+body.locked main .flora path{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
